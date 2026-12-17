@@ -1,0 +1,12 @@
+schema_version: 1
+ai_lookup_key: "urn:github-ci:tymeblade/star-family"
+repository: "tymeblade/star-family"
+workflow_path: ".github/workflows/ci.yml"
+customization_guide_path: ".github/CI-CUSTOMIZATION.md"
+shared_template:
+  repository: "tymeblade/github-ci-templates"
+  workflow_path: ".github/workflows/reusable-ci.yml"
+  ref: "v1.0.0"
+adoption:
+  status: "needs-owner-customization"
+  repository_validation: "not-configured"
