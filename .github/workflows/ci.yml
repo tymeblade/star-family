@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: tymeblade/github-ci-templates/.github/workflows/reusable-ci.yml@v1.0.0
+    with:
+      # Choose none, python, node, go, dotnet, java, or custom.
+      runtime: none
+      # Required when runtime is not none.
+      runtime-version: ""
+      # Optional commands; custom runtime requires setup-command.
+      setup-command: ""
+      install-command: ""
+      build-command: ""
+      # Replace or extend this baseline with the repository's tests/lint/validation.
+      validation-command: git diff --check
